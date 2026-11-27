@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
-test('visits the app root url', async ({ page }) => {
+test('shows the Jakarta hourly forecast', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#container')).toContainText('Ready to create an app?');
+  await expect(page.locator('ion-title').first()).toContainText('Cuaca Jakarta');
+  await expect(page.locator('#forecast ion-item').first()).toContainText('°C');
 });
